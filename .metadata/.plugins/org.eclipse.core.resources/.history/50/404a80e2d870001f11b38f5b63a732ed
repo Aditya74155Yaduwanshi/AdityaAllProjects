@@ -1,0 +1,44 @@
+package UserSignUp;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.testng.annotations.Test;
+
+public class FirstPage {
+	//public static void main(String[] args) {
+	@Test
+		public void launchAapp() {
+		//WebDriver driver =new EdgeDriver();
+		System.setProperty("webdriver.chrome.driver","C:\\Users\\Wenodo\\Downloads\\chromedriver-win64\\chromedriver-win64\\chromedriver.exe");
+		WebDriver driver= new ChromeDriver();
+	
+		driver.get("https://testing.wenodo.com/Hr/HRIndex#!/UserJR");
+		System.out.println("This is Testng project");
+		driver.manage().window().maximize();
+	}
+	@Test
+	 public void EnterCredentials() {
+		System.setProperty("webdriver.chrome.driver","C:\\Users\\Wenodo\\Downloads\\chromedriver-win64\\chromedriver-win64\\chromedriver.exe");
+		WebDriver driver= new ChromeDriver();
+	
+		driver.findElement(By.name("FIRST_NAME")).sendKeys("Aditya");
+		driver.findElement(By.name("LAST_NAME")).sendKeys("Yaduwanshi");
+		driver.findElement(By.name("USER_EMAIL")).sendKeys("aditya.yaduwanshi@wenodo.com");
+		driver.findElement(By.name("PHONE")).sendKeys("7415533061");
+		driver.findElement(By.name("COMPANY_NAME")).sendKeys("NewCompany");
+		
+		driver.findElement(By.className("select2-chosen")).click();
+		driver.findElement(By.xpath("//*[@id=\"select2-results-2\"]/li[3]")).click();
+
+		driver.findElement(By.name("NO_OF_SITES")).sendKeys("2");
+		driver.findElement(By.name("NO_OF_USERS")).sendKeys("3");
+
+	}
+	
+	
+	
+	
+	
+}

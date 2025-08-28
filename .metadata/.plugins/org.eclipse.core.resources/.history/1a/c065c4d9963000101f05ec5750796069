@@ -1,0 +1,923 @@
+package Sales;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
+
+import testingDashboard.Dashboard;
+import testingDashboard.UtilityComponentCOVERS;
+
+public class TopAndBottomSellers7 extends UtilityComponentCOVERS{
+
+	public TopAndBottomSellers7(WebDriver driver) {
+		super(driver);
+		// TODO Auto-generated constructor stub
+	}
+
+public static void main(String[] args) throws InterruptedException {
+		
+		
+		// Report location
+	    ExtentHtmlReporter spark = new ExtentHtmlReporter("test-output/ExtentReport_CompsAndVoidsAnalysis6.html");
+	
+	    // Report manager
+	    ExtentReports extent = new ExtentReports();
+	    extent.attachReporter(spark);
+	    
+	    
+		  
+	    ExtentTest test1 = extent.createTest("B A R ");
+	    ExtentTest test2 = extent.createTest("Site YTD Sales Mix");
+	    ExtentTest test3 = extent.createTest("Covers & Spend");
+	   
+	    ExtentTest test4 = extent.createTest(" Current Date ");
+	    ExtentTest test5 = extent.createTest(" WTD ");
+	    ExtentTest test6 = extent.createTest(" MTD ");
+	    ExtentTest test7 = extent.createTest(" YTD ");
+	    
+	    
+	    System.setProperty("webdriver.chrome.driver",
+				"C:\\\\Users\\\\Wenodo\\\\chromedriver-win64\\\\chromedriver-win64\\\\chromedriver.exe");	
+	   
+	    
+	//    ChromeOptions options = new ChromeOptions();
+	//	   options.addArguments("--headless"); // Run in headless mode
+	//       // options.addArguments("--disable-gpu"); // Recommended for Windows
+	//			WebDriver driver = new ChromeDriver(options);
+	    
+	    
+	    
+	     WebDriver driver=new ChromeDriver();
+	driver.get("https://testing.wenodo.com");//https://testing.wenodo.com  //https://testing.wenodo.com
+	//driver.manage().window().maximize();
+	
+	//Thread.sleep(1000);
+	//
+	//Dimension originalSize = driver.manage().window().getSize();
+	//driver.manage().window().maximize();
+	//System.out.println(originalSize);
+	
+	
+	
+	driver.findElement(By.xpath("(//input[@placeholder='E-mail Address'])[1]"))
+	.sendKeys("dashboard@stvibes.com");//dashboard@BVCGroup.com  //dashboard@farmgirl.com //dashboard@stvibes.com//dashboard@wiltonsholdings.com
+	driver.findElement(By.xpath("//*[@id=\"password\"]")).sendKeys("demo123"); //Demo@123//demo123
+	Thread.sleep(500);
+	driver.findElement(By.xpath("//*[@id=\"submit\"]")).click();
+	Thread.sleep(5000);
+	
+	Dimension originalSize = driver.manage().window().getSize();
+	driver.manage().window().maximize();
+	System.out.println(originalSize);
+	
+	
+	JavascriptExecutor js =(JavascriptExecutor)driver;
+	WebElement ele451 =driver.findElement(By.xpath("(//div[@id='25']//div[1])[1]"));
+	js.executeScript("arguments[0].click()", ele451);
+	
+	
+	Thread.sleep(5000);
+	try {
+	driver.findElement(By.xpath("//i[@class='fa-regular fa-expand-wide']")).click(); //Demo@123//demo123
+	}
+	catch (Exception e) {
+	
+	}
+		
+	System.out.println();
+	Thread.sleep(3000);
+	Actions actions = new Actions(driver);
+	
+	
+	Dashboard dr=new Dashboard(driver);
+	dr.performClickOnWebelement("//li[@class=\"has-sub ng-scope\"]//a[normalize-space()='Sales']");
+	Thread.sleep(3000);
+	dr.performClickOnWebelement("(//li[contains(@ng-click,'PAGE_MENU_CLICK_Fn(LINE_MENU,HEADER_MENU)')])[7]//a[normalize-space()='Top & Bottom Sellers']");
+	Thread.sleep(3000);	
+	Thread.sleep(1200);
+	Thread.sleep(1200);
+		
+	
+	//date
+	//Week      ***********WORKING FINE  value is correct updatring ************
+	
+		// by default week selected so for now comment it.
+		dr.performClickOnWebelement("(//div[@class='col-auto mobile-none'])//label[1]");
+		//  1->week  2->month  3->period  4->quarter
+				//Date 
+				WebElement adi3=driver.findElement(By.xpath("//input[@class='week-picker week-picker-disabled']"));
+				actions.click(adi3).build().perform();
+					dr.waitForElementToAppear(1500);
+					dr.performClickOnWebelement("//th[@class='datepicker-switch' and @colspan='6']");
+				dr.waitForElementToAppear(1000);
+				dr.performClickOnWebelement("(//th[@class='datepicker-switch' and @colspan='5'])[1]");
+				dr.waitForElementToAppear(1000);
+				String year="2024";
+				dr.waitForElementToAppear(1000);
+				dr.performClickOnWebelement("//td[@colspan=\"7\"]//span[normalize-space()='"+year+"']");
+				String month="Aug";
+				dr.waitForElementToAppear(1000);
+				dr.performClickOnWebelement("//td[@colspan=\"7\"]//span[normalize-space()='"+month+"']");
+				dr.waitForElementToAppear(1000);
+				String datee ="28";
+				// driver.findElement(By.xpath("//input[@id='username'] | //input[@id='email']"));  
+				//input[@id='username' or @id='email']        example of OR in xpath
+
+				dr.performClickOnWebelement("//td[@class='day'][normalize-space()='"+datee+"'] | //td[@class='today day'][normalize-space()='"+datee+"']");
+				// but for today date its class='today date'
+				//     //td[@class='cw'][normalize-space()='9']  for a week in selected month and year.
+				dr.waitForElementToAppear(1500);
+				actions.sendKeys(Keys.ENTER).perform();
+				dr.waitForElementToAppear(3000);
+		
+	
+				
+				
+				
+				
+			
+//******************************* Show more  BUTTON ONE NOT DONE PURPOSELY***************				
+				
+		
+				
+				
+				
+				
+				
+				
+				
+				// col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope*********  to find total table.
+				
+				// table-header-fixed*********  to find table header individual       
+				
+				// table header rows*********  (//thead[@class='table-header-fixed'])[1]//th	
+				
+				// table content rows*********  (//tbody)[1]//tr
+				
+				// table content rows  column data*********    (//tbody)[1]//tr[4]//td
+				
+				// depends upon the client the no of tables increase or decrease. 
+			
+	
+				
+				
+				
+				
+				
+				
+				
+				
+				int size=driver.findElements(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])")).size();
+				System.out.println( "the total no. of tables are : " +size);
+			
+				
+				  String table1=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[2]")).getText();
+				  System.out.println("         "+table1);
+				   System.out.println("********		Table 1    **************");
+				
+				
+				//   f*** CompsAndVoids6...
+				
+				   WebElement element1 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[1]"));
+				   Thread.sleep(1000);
+				   actions.moveToElement(element1).click().build().perform();
+				   Thread.sleep(1000);
+					
+				   
+				   
+				   
+				   try {
+						
+						for(int i=1;i<35;i++) {
+							Thread.sleep(1000);
+							dr.performClickOnWebelement("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[1]//*[text()='Show More']");
+							System.out.println(i);
+						}
+						
+						
+					} catch (Exception e) {
+						e.printStackTrace();
+						System.out.println(e.getMessage());
+					}
+				   
+				   
+				   
+				   
+				   
+				   
+				   int size1=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[1]//th")).size();
+					  Thread.sleep(350);
+				   for(int i=1;i<=size1;i++) {
+					   
+					   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[1]//th["+i+"]")).getText();
+					   System.out.print(heading+"	");
+					   Thread.sleep(500);
+
+				   }System.out.println();
+				   
+				   
+				   int size1dot1=driver.findElements(By.xpath("(//tbody)[1]//tr")).size();
+				 // System.out.println(size9);
+				   Thread.sleep(350);
+				   for(int i=1;i<=size1dot1;i++) {
+					   
+					  
+				   Thread.sleep(500);
+				
+				   int size1dot2=driver.findElements(By.xpath("(//tbody)[1]//tr["+i+"]//td")).size();
+					//  System.out.println(size10);
+					  for(int j=1;j<=size1dot2;j++) {
+					  
+						  String heading2=driver.findElement(By.xpath("(//tbody)[1]//tr["+i+"]//td["+j+"]")).getText();
+						   System.out.print(heading2+"	");
+					   Thread.sleep(350);
+
+					  }
+					  System.out.println();
+					  
+				   }System.out.println();
+				   String total1=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[1]")).getText();
+				   System.out.println("********       "+total1);   
+		
+				   
+				   
+			   
+				System.out.println();
+				System.out.println();
+			    Thread.sleep(1000);
+			    String table2=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[3]")).getText();
+				  System.out.println("         "+table2);
+				  System.out.println("********		Table 2    **************");
+				
+				
+				//   f*** CompsAndVoids6...
+				
+				   WebElement element2 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[2]"));
+				   Thread.sleep(1000);
+				   actions.moveToElement(element2).click().build().perform();
+				   Thread.sleep(1000);
+					
+				   
+				   
+				   
+				   try {
+						
+						for(int i=1;i<35;i++) {
+							Thread.sleep(1000);
+							dr.performClickOnWebelement("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[2]//*[text()='Show More']");
+							System.out.println(i);
+						}
+						
+						
+					} catch (Exception e) {
+						e.printStackTrace();
+						System.out.println(e.getMessage());
+					}
+				   
+				   
+				   
+				   
+				   
+				   
+				   
+				   
+				   int size2=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[2]//th")).size();
+					  Thread.sleep(350);
+				   for(int i=1;i<=size2;i++) {
+					   
+					   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[2]//th["+i+"]")).getText();
+					   System.out.print(heading+"	");
+					   Thread.sleep(500);
+	
+				   }System.out.println();
+				   
+			   
+				   int size2dot1=driver.findElements(By.xpath("(//tbody)[2]//tr")).size();
+				 // System.out.println(size9);
+				   Thread.sleep(350);
+				   for(int i=1;i<=size2dot1;i++) {
+					   
+				  
+				   Thread.sleep(500);
+				
+				   int size2dot2=driver.findElements(By.xpath("(//tbody)[2]//tr["+i+"]//td")).size();
+					//  System.out.println(size10);
+					  for(int j=1;j<=size2dot2;j++) {
+					  
+						  String heading2=driver.findElement(By.xpath("(//tbody)[2]//tr["+i+"]//td["+j+"]")).getText();
+						   System.out.print(heading2+"	");
+					   Thread.sleep(350);
+
+					  }
+					  System.out.println();
+					  
+			   }System.out.println();
+			   String total2=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[2]")).getText();
+			   System.out.println("********       "+total2);	   
+				
+
+			   
+			   
+		
+				System.out.println();
+				System.out.println();
+			    Thread.sleep(1000);
+			    String table3=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[4]")).getText();
+				  System.out.println("         "+table3);
+				  System.out.println("********		Table 3    **************");
+				
+				
+				//   f*** CompsAndVoids6...
+				
+				   WebElement element3 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[3]"));
+				   Thread.sleep(1000);
+				   actions.moveToElement(element3).click().build().perform();
+				   Thread.sleep(1000);
+					
+				   
+				   
+				   
+				   
+				   
+				   try {
+						
+						for(int i=1;i<35;i++) {
+							Thread.sleep(1000);
+							dr.performClickOnWebelement("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[3]//*[text()='Show More']");
+							System.out.println(i);
+						}
+						
+						
+					} catch (Exception e) {
+						e.printStackTrace();
+						System.out.println(e.getMessage());
+					}
+				   
+				   
+				   
+				   
+				   
+				   
+				   
+				   
+				   
+				   int size3=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[3]//th")).size();
+					  Thread.sleep(350);
+				   for(int i=1;i<=size3;i++) {
+					   
+					   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[3]//th["+i+"]")).getText();
+					   System.out.print(heading+"	");
+					   Thread.sleep(500);
+
+				   }System.out.println();
+				   
+				   
+				   int size3dot1=driver.findElements(By.xpath("(//tbody)[3]//tr")).size();
+				 // System.out.println(size9);
+				   Thread.sleep(350);
+				   for(int i=1;i<=size3dot1;i++) {
+					   
+					  
+					   Thread.sleep(500);
+					
+					   int size3dot2=driver.findElements(By.xpath("(//tbody)[3]//tr["+i+"]//td")).size();
+						//  System.out.println(size10);
+						  for(int j=1;j<=size3dot2;j++) {
+						  
+							  String heading2=driver.findElement(By.xpath("(//tbody)[3]//tr["+i+"]//td["+j+"]")).getText();
+							   System.out.print(heading2+"	");
+						   Thread.sleep(350);
+
+						  }
+						  System.out.println();
+						  
+				   }System.out.println();
+				   String total3=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[3]")).getText();
+				   System.out.println("********       "+total3);			   
+			   
+			   
+			   
+					
+					
+					
+					System.out.println();
+					System.out.println();
+				    Thread.sleep(1000);
+				    String table4=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[5]")).getText();
+					  System.out.println("         "+table4);
+					  System.out.println("********		Table 4    **************");
+					
+					
+					//   f*** CompsAndVoids6...
+					
+					   WebElement element4 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[4]"));
+					   Thread.sleep(1000);
+					   actions.moveToElement(element4).click().build().perform();
+					   Thread.sleep(1000);
+						
+					   
+					   int size4=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[4]//th")).size();
+						  Thread.sleep(350);
+					   for(int i=1;i<=size4;i++) {
+						   
+						   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[4]//th["+i+"]")).getText();
+						   System.out.print(heading+"	");
+						   Thread.sleep(500);
+
+					   }System.out.println();
+					   
+					   
+					   int size4dot1=driver.findElements(By.xpath("(//tbody)[4]//tr")).size();
+					 // System.out.println(size9);
+					   Thread.sleep(350);
+					   for(int i=1;i<=size4dot1;i++) {
+						   
+						  
+						   Thread.sleep(500);
+						
+						   int size4dot2=driver.findElements(By.xpath("(//tbody)[4]//tr["+i+"]//td")).size();
+							//  System.out.println(size10);
+							  for(int j=1;j<=size4dot2;j++) {
+							  
+								  String heading2=driver.findElement(By.xpath("(//tbody)[4]//tr["+i+"]//td["+j+"]")).getText();
+								   System.out.print(heading2+"	");
+							   Thread.sleep(350);
+
+							  }
+							  System.out.println();
+							  
+					   }System.out.println();
+					   String total4=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[4]")).getText();
+					   System.out.println("********       "+total4);		   
+				   
+				   
+				      
+		
+						
+						
+						
+						System.out.println();
+						System.out.println();
+					    Thread.sleep(1000);
+					    String table5=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[6]")).getText();
+						  System.out.println("         "+table5);
+						  System.out.println("********		Table 5    **************");
+						
+						
+						//   f*** CompsAndVoids6...
+						
+						   WebElement element5 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[5]"));
+						   Thread.sleep(1000);
+						   actions.moveToElement(element5).click().build().perform();
+						   Thread.sleep(1000);
+							
+						   
+						   int size5=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[5]//th")).size();
+							  Thread.sleep(350);
+						   for(int i=1;i<=size5;i++) {
+							   
+							   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[5]//th["+i+"]")).getText();
+							   System.out.print(heading+"	");
+							   Thread.sleep(500);
+
+						   }System.out.println();
+						   
+						   
+						   int size5dot1=driver.findElements(By.xpath("(//tbody)[5]//tr")).size();
+						 // System.out.println(size9);
+						   Thread.sleep(350);
+						   for(int i=1;i<=size5dot1;i++) {
+							   
+							  
+							   Thread.sleep(500);
+							
+							   int size5dot2=driver.findElements(By.xpath("(//tbody)[5]//tr["+i+"]//td")).size();
+								//  System.out.println(size10);
+								  for(int j=1;j<=size5dot2;j++) {
+								  
+									  String heading2=driver.findElement(By.xpath("(//tbody)[5]//tr["+i+"]//td["+j+"]")).getText();
+									   System.out.print(heading2+"	");
+								   Thread.sleep(350);
+
+								  }
+								  System.out.println();
+								  
+						   }System.out.println();
+						   String total5=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[5]")).getText();
+						   System.out.println("********       "+total5);	   
+					   
+					   
+					   				   
+							
+								
+				
+				System.out.println();
+				System.out.println();
+			    Thread.sleep(1000);
+			    String table6=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[7]")).getText();
+				  System.out.println("         "+table6);
+				  System.out.println("********		Table 6    **************");
+				
+				
+				//   f*** CompsAndVoids6...
+				
+				   WebElement element6 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[6]"));
+				   Thread.sleep(1000);
+				   actions.moveToElement(element6).click().build().perform();
+				   Thread.sleep(1000);
+					
+				   
+				   int size6=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[6]//th")).size();
+					  Thread.sleep(350);
+				   for(int i=1;i<=size6;i++) {
+					   
+					   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[6]//th["+i+"]")).getText();
+					   System.out.print(heading+"	");
+					   Thread.sleep(500);
+
+				   }System.out.println();
+				   
+				   
+				   int size6dot1=driver.findElements(By.xpath("(//tbody)[6]//tr")).size();
+				 // System.out.println(size9);
+				   Thread.sleep(350);
+				   for(int i=1;i<=size6dot1;i++) {
+					   
+					  
+					   Thread.sleep(500);
+					
+					   int size6dot2=driver.findElements(By.xpath("(//tbody)[6]//tr["+i+"]//td")).size();
+						//  System.out.println(size10);
+						  for(int j=1;j<=size6dot2;j++) {
+						  
+							  String heading2=driver.findElement(By.xpath("(//tbody)[6]//tr["+i+"]//td["+j+"]")).getText();
+							   System.out.print(heading2+"	");
+						   Thread.sleep(350);
+
+						  }
+						  System.out.println();
+						  
+				   }System.out.println();
+				   String total6=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[6]")).getText();
+				   System.out.println("********       "+total6);			   
+			   
+			   
+			   						   
+					
+					
+					
+					System.out.println();
+					System.out.println();
+				    Thread.sleep(1000);
+				    String table7=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[9]")).getText();
+					  System.out.println("         "+table7);
+					  System.out.println("********		Table 7   **************");
+					
+					
+					//   f*** CompsAndVoids6...
+					
+					   WebElement element7 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[7]"));
+					   Thread.sleep(1000);
+					   actions.moveToElement(element7).click().build().perform();
+					   Thread.sleep(1000);
+						
+					   
+					   int size7=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[7]//th")).size();
+						  Thread.sleep(350);
+					   for(int i=1;i<=size7;i++) {
+						   
+						   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[7]//th["+i+"]")).getText();
+						   System.out.print(heading+"	");
+						   Thread.sleep(500);
+
+					   }System.out.println();
+					   
+					   
+					   int size7dot1=driver.findElements(By.xpath("(//tbody)[7]//tr")).size();
+					 // System.out.println(size9);
+					   Thread.sleep(350);
+					   for(int i=1;i<=size7dot1;i++) {
+						   
+						  
+						   Thread.sleep(500);
+						
+						   int size7dot2=driver.findElements(By.xpath("(//tbody)[7]//tr["+i+"]//td")).size();
+							//  System.out.println(size10);
+							  for(int j=1;j<=size7dot2;j++) {
+							  
+								  String heading2=driver.findElement(By.xpath("(//tbody)[7]//tr["+i+"]//td["+j+"]")).getText();
+								   System.out.print(heading2+"	");
+							   Thread.sleep(350);
+
+							  }
+							  System.out.println();
+							  
+					   }System.out.println();
+					   String total7=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[7]")).getText();
+					   System.out.println("********       "+total7);		   
+				   
+				   
+					   				   
+		   
+		   
+		   
+							
+					
+					
+					System.out.println();
+					System.out.println();
+				    Thread.sleep(1000);
+				    String table8=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[10]")).getText();
+					  System.out.println("         "+table8);
+					  System.out.println("********		Table 8    **************");
+					
+					
+					//   f*** CompsAndVoids6...
+					
+					   WebElement element8 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[8]"));
+					   Thread.sleep(1000);
+					   actions.moveToElement(element8).click().build().perform();
+					   Thread.sleep(1000);
+						
+					   
+					   int size8=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[8]//th")).size();
+						  Thread.sleep(350);
+					   for(int i=1;i<=size8;i++) {
+						   
+						   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[8]//th["+i+"]")).getText();
+						   System.out.print(heading+"	");
+						   Thread.sleep(500);
+
+					   }System.out.println();
+					   
+					   
+					   int size8dot1=driver.findElements(By.xpath("(//tbody)[8]//tr")).size();
+					 // System.out.println(size9);
+					   Thread.sleep(350);
+					   for(int i=1;i<=size8dot1;i++) {
+						   
+						  
+						   Thread.sleep(500);
+						
+						   int size8dot2=driver.findElements(By.xpath("(//tbody)[8]//tr["+i+"]//td")).size();
+							//  System.out.println(size10);
+							  for(int j=1;j<=size8dot2;j++) {
+							  
+								  String heading2=driver.findElement(By.xpath("(//tbody)[8]//tr["+i+"]//td["+j+"]")).getText();
+								   System.out.print(heading2+"	");
+							   Thread.sleep(350);
+
+							  }
+							  System.out.println();
+							  
+					   }System.out.println();
+					   String total8=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[8]")).getText();
+					   System.out.println("********       "+total8);				   
+				   
+				   
+				   	   
+						
+								
+								
+						System.out.println();
+						System.out.println();
+					    Thread.sleep(1000);
+					    String table9=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[11]")).getText();
+						  System.out.println("         "+table9);
+						  System.out.println("********		Table 9    **************");
+						
+						
+						//   f*** CompsAndVoids6...
+						
+						   WebElement element9 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[9]"));
+						   Thread.sleep(1000);
+						   actions.moveToElement(element9).click().build().perform();
+						   Thread.sleep(1000);
+							
+						   
+						   int size9=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[9]//th")).size();
+							  Thread.sleep(350);
+						   for(int i=1;i<=size9;i++) {
+							   
+							   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[9]//th["+i+"]")).getText();
+							   System.out.print(heading+"	");
+							   Thread.sleep(500);
+
+						   }System.out.println();
+						   
+						   
+						   int size9dot1=driver.findElements(By.xpath("(//tbody)[9]//tr")).size();
+						 // System.out.println(size9);
+						   Thread.sleep(350);
+						   for(int i=1;i<=size9dot1;i++) {
+							   
+							  
+							   Thread.sleep(500);
+							
+							   int size9dot2=driver.findElements(By.xpath("(//tbody)[9]//tr["+i+"]//td")).size();
+								//  System.out.println(size10);
+								  for(int j=1;j<=size9dot2;j++) {
+								  
+									  String heading2=driver.findElement(By.xpath("(//tbody)[9]//tr["+i+"]//td["+j+"]")).getText();
+									   System.out.print(heading2+"	");
+								   Thread.sleep(350);
+
+								  }
+								  System.out.println();
+								  
+						   }System.out.println();
+						   String total9=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[9]")).getText();
+						   System.out.println("********       "+total9);		   
+					   
+					   
+					     
+   
+							
+							
+							
+							System.out.println();
+							System.out.println();
+						    Thread.sleep(1000);
+						    String table10=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[12]")).getText();
+							  System.out.println("         "+table10);
+							  System.out.println("********		Table 10    **************");
+							
+							
+							//   f*** CompsAndVoids6...
+							
+							   WebElement element10 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[10]"));
+							   Thread.sleep(1000);
+							   actions.moveToElement(element10).click().build().perform();
+							   Thread.sleep(1000);
+								
+							   
+							   int size10=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[10]//th")).size();
+								  Thread.sleep(350);
+							   for(int i=1;i<=size10;i++) {
+								   
+								   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[10]//th["+i+"]")).getText();
+								   System.out.print(heading+"	");
+								   Thread.sleep(500);
+
+							   }System.out.println();
+							   
+							   
+							   int size10dot1=driver.findElements(By.xpath("(//tbody)[10]//tr")).size();
+							 // System.out.println(size9);
+							   Thread.sleep(350);
+							   for(int i=1;i<=size10dot1;i++) {
+								   
+								  
+								   Thread.sleep(500);
+								
+								   int size10dot2=driver.findElements(By.xpath("(//tbody)[10]//tr["+i+"]//td")).size();
+									//  System.out.println(size10);
+									  for(int j=1;j<=size10dot2;j++) {
+									  
+										  String heading2=driver.findElement(By.xpath("(//tbody)[10]//tr["+i+"]//td["+j+"]")).getText();
+										   System.out.print(heading2+"	");
+									   Thread.sleep(350);
+
+									  }
+									  System.out.println();
+									  
+							   }System.out.println();
+							   String total10=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[10]")).getText();
+							   System.out.println("********       "+total10);   
+						   
+						   
+						   				   
+   
+								
+								
+								
+								System.out.println();
+								System.out.println();
+							    Thread.sleep(1000);
+							    String table11=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[13]")).getText();
+								  System.out.println("         "+table11);
+								  System.out.println("********		Table 11    **************");
+								
+								
+								//   f*** CompsAndVoids6...
+								
+								   WebElement element11 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[11]"));
+								   Thread.sleep(1000);
+								   actions.moveToElement(element11).click().build().perform();
+								   Thread.sleep(1000);
+									
+								   
+								   int size11=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[11]//th")).size();
+									  Thread.sleep(350);
+								   for(int i=1;i<=size11;i++) {
+									   
+									   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[11]//th["+i+"]")).getText();
+									   System.out.print(heading+"	");
+									   Thread.sleep(500);
+
+								   }System.out.println();
+								   
+								   
+								   int size11dot1=driver.findElements(By.xpath("(//tbody)[11]//tr")).size();
+								 // System.out.println(size9);
+								   Thread.sleep(350);
+								   for(int i=1;i<=size11dot1;i++) {
+									   
+									  
+									   Thread.sleep(500);
+									
+									   int size11dot2=driver.findElements(By.xpath("(//tbody)[11]//tr["+i+"]//td")).size();
+										//  System.out.println(size10);
+										  for(int j=1;j<=size11dot2;j++) {
+										  
+											  String heading2=driver.findElement(By.xpath("(//tbody)[11]//tr["+i+"]//td["+j+"]")).getText();
+											   System.out.print(heading2+"	");
+										   Thread.sleep(350);
+
+										  }
+										  System.out.println();
+										  
+								   }System.out.println();
+								   String total11=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[11]")).getText();
+								   System.out.println("********       "+total11);		   
+								   
+								   
+								   					   
+	   
+   
+   
+										
+										
+								
+								System.out.println();
+								System.out.println();
+							    Thread.sleep(1000);
+							    String table12=driver.findElement(By.xpath("(//div[@class=\"header-top\"])[14]")).getText();
+							  System.out.println("         "+table12);
+							  System.out.println("********		Table 12    **************");
+							
+							
+							//   f*** CompsAndVoids6...
+							
+							   WebElement element12 = driver.findElement(By.xpath("(//div[@class='col-xxl-4 col-md-4 col-xl-4 box-col-4 ng-scope'])[12]"));
+							   Thread.sleep(1000);
+							   actions.moveToElement(element12).click().build().perform();
+							   Thread.sleep(1000);
+								
+							   
+							   int size12=driver.findElements(By.xpath("(//thead[@class=\"table-header-fixed\"])[12]//th")).size();
+								  Thread.sleep(350);
+							   for(int i=1;i<=size12;i++) {
+								   
+								   String heading=driver.findElement(By.xpath("(//thead[@class=\"table-header-fixed\"])[12]//th["+i+"]")).getText();
+								   System.out.print(heading+"	");
+								   Thread.sleep(500);
+
+							   }System.out.println();
+							   
+							   
+							   int size12dot1=driver.findElements(By.xpath("(//tbody)[12]//tr")).size();
+							 // System.out.println(size9);
+							   Thread.sleep(350);
+							   for(int i=1;i<=size12dot1;i++) {
+								   
+								  
+								   Thread.sleep(500);
+								
+								   int size12dot2=driver.findElements(By.xpath("(//tbody)[12]//tr["+i+"]//td")).size();
+									//  System.out.println(size10);
+									  for(int j=1;j<=size12dot2;j++) {
+									  
+										  String heading2=driver.findElement(By.xpath("(//tbody)[12]//tr["+i+"]//td["+j+"]")).getText();
+										   System.out.print(heading2+"	");
+									   Thread.sleep(350);
+
+									  }
+									  System.out.println();
+									  
+							   }System.out.println();
+							   String total12=driver.findElement(By.xpath("(//tfoot[@class=\"t-footer\"])[12]")).getText();
+							   System.out.println("********       "+total12);		   
+									   
+									   
+									   				   
+   
+
+											   
+											   
+
+
+
+	}
+	
+	
+}

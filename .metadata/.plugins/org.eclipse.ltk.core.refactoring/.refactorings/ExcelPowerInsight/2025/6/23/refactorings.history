@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;Sales.CompsAndVoidsAnalysis6&apos; to &apos;ExcelCompsAndVoidsAnalysis&apos;&#x0D;&#x0A;- Original project: &apos;ExcelPowerInsight&apos;&#x0D;&#x0A;- Original element: &apos;Sales.CompsAndVoidsAnalysis6&apos;&#x0D;&#x0A;- Renamed element: &apos;Sales.ExcelCompsAndVoidsAnalysis&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;CompsAndVoidsAnalysis6&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;Sales{CompsAndVoidsAnalysis6.java[CompsAndVoidsAnalysis6" matchStrategy="1" name="ExcelCompsAndVoidsAnalysis" qualified="false" references="true" similarDeclarations="false" stamp="1748874434860" textual="false" version="1.0"/>
+</session>

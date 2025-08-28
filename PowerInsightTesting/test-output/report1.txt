@@ -1,0 +1,275 @@
+(1050, 660)
+
+The Sales is 353,413
+The COGS is 76,581
+The StaffCost is 0
+The Profit is 276,832
+The Ysales is Sales
+0
+LW 0%
+WTD 0
+LY 100%
+MTD 0
+The Ycovers is Covers
+0
+LW 0%
+WTD 0
+LY 100%
+MTD 0
+The Yspend is Spend
+0.0
+LW 0%
+LY 100%
+0.0
+0.0
+0.0
+The Yservice is Service Charge
+0
+LW 0%
+WTD 0
+LY 100%
+MTD 0
+The Ydiscount is Discount
+0
+LW 0%
+WTD 0
+LY 100%
+MTD 0
+The Yvoids is Voids
+0
+LW 0%
+WTD 0
+LY 0%
+MTD 0
+*********  Annual Staff Cost  *********
+Cumulative YTD
+24,727
+LY 0%
+The CumulativeAnnualStaffCostNumber is 24,727
+The CumulativeAnnualStaffCostLY is LY 0%
+Jan
+CY: 0
+LY: 0
+adi
+Feb
+CY: 0
+LY: 0
+adi
+Mar
+CY: 24,727
+LY: 0
+adi
+Apr
+CY: 109,223
+LY: 0
+adi
+May
+CY: 139,145
+LY: 0
+adi
+Jun
+CY: 131,215
+LY: 0
+adi
+Jul
+CY: 141,002
+LY: 0
+adi
+Aug
+CY: 137,846
+LY: 0
+adi
+Sep
+CY: 139,521
+LY: 0
+adi
+Oct
+CY: 158,480
+LY: 0
+adi
+Nov
+CY: 151,079
+LY: 0
+adi
+Dec
+CY: 117,024
+LY: 0
+adi
+*********  Profitability  *********
+Cumulative YTD
+0
+LY 0%
+Jan
+CY: 0
+LY: 0
+adi
+Feb
+CY: 0
+LY: 0
+adi
+Mar
+CY: 0
+LY: 0
+adi
+Apr
+CY: 0
+LY: 0
+adi
+May
+CY: 0
+LY: 0
+adi
+Jun
+CY: 0
+LY: 0
+adi
+Jul
+CY: 0
+LY: 0
+adi
+Aug
+CY: 0
+LY: 0
+adi
+Sep
+CY: 11,465
+LY: 0
+adi
+Oct
+CY: 482,700
+LY: 0
+adi
+Nov
+CY: 498,127
+LY: 0
+adi
+Dec
+CY: 425,016
+LY: 0
+adi
+*********  Annual Sales  *********
+Cumulative YTD
+1,153,476
+LY 0%
+dododo
+Jan
+CY: 353,413
+LY: 333,985
+adi
+Feb
+CY: 392,981
+LY: 388,330
+adi
+Mar
+CY: 407,082
+LY: 428,809
+adi
+Apr
+CY: 396,047
+LY: 396,167
+adi
+May
+CY: 534,453
+LY: 432,531
+adi
+Jun
+CY: 510,016
+LY: 443,302
+adi
+Jul
+CY: 552,133
+LY: 420,983
+adi
+Aug
+CY: 481,590
+LY: 406,630
+adi
+Sep
+CY: 519,904
+LY: 423,445
+adi
+Oct
+CY: 553,415
+LY: 395,283
+adi
+Nov
+CY: 580,016
+LY: 477,640
+adi
+Dec
+CY: 477,805
+LY: 418,585
+adi
+********* C O V E R S  *********
+Cumulative YTD
+11,731
+LY 1%
+Jan
+CY: 3,612
+LY: 3,513
+adi
+Feb
+CY: 3,953
+LY: 3,648
+adi
+Mar
+CY: 4,166
+LY: 4,426
+adi
+Apr
+CY: 3,931
+LY: 3,987
+adi
+May
+CY: 5,118
+LY: 4,214
+adi
+Jun
+CY: 5,035
+LY: 4,222
+adi
+Jul
+CY: 5,379
+LY: 3,928
+adi
+Aug
+CY: 4,734
+LY: 4,175
+adi
+Sep
+CY: 4,774
+LY: 4,081
+adi
+Oct
+CY: 5,186
+LY: 3,834
+adi
+Nov
+CY: 4,905
+LY: 4,169
+adi
+Dec
+CY: 3,693
+LY: 3,335
+adi
+ ***************** this is for Sales By Category *****************
+*** for WTD  ***
+Value: 53746
+Value: 5292
+Value: 28219
+Value: 1367
+*** for Average 4 weeks  ***
+Value: 57595
+Value: 6990
+Value: 28854
+Value: 1232
+*** for Average 13 weeks  ***
+Value: 54479
+Value: 6458
+Value: 26661
+Value: 1139
+*** for Average 52 weeks  ***
+Value: 56468
+Value: 6670
+Value: 31176
+Value: 1432

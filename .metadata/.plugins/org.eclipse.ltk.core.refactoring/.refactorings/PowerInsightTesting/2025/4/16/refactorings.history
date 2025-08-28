@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;PowerInsightTesting/test-output/ExtentReport_SalesSummary 18April.html&apos; to &apos;ExtentReport_CompleteSalesSummary 18April.html&apos;" description="Rename resource &apos;ExtentReport_SalesSummary 18April.html&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="test-output/ExtentReport_SalesSummary 18April.html" name="ExtentReport_CompleteSalesSummary 18April.html" stamp="1744983867639" updateReferences="true"/>
+</session>

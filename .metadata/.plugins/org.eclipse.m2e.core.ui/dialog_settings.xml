@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+			<item value="C:\Users\Wenodo\eclipse-AdiWenodoWorkspace\PowerInsightTesting\src\test\java\testingDashboard\testingExtendreportforcompleteDashboard.java"/>
+			<item value="C:\Users\Wenodo\eclipse-AdiWenodoWorkspace\WenodoNewhrApp\pom.xml"/>
+			<item value="C:\Users\Wenodo\eclipse-AdiWenodoWorkspace\TestingWeondo\src\main\java\EmployeeAddManually\CompleteAddManually.java"/>
+			<item value="C:\Users\Wenodo\eclipse-AdiWenodoWorkspace\AdiSimple\src\main\java\StepDefinition"/>
+			<item value="C:\Users\Wenodo\eclipse-AdiWenodoWorkspace\NewHrApp\pom.xml"/>
+			<item value="C:\Users\Wenodo\eclipse-AdiWenodoWorkspace\NewHrApp\src\main\java\UserSignUp\FirstPage.java"/>
+			<item value="C:\Users\Wenodo\eclipse-AdiWenodoWorkspace\aaaaddd\pom.xml"/>
+			<item value="C:\Users\Wenodo\eclipse-AdiWenodoWorkspace\NewHrApp"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArchetypePage">
+		<item key="catalog" value="All Catalogs"/>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="Maven2ProjectWizardArchifactPage">
+		<list key="package">
+			<item value="AdiSchedule.ExcelPowerInsight"/>
+			<item value="AdiSchedule.ColumnADI"/>
+			<item value="AdiSchedule.schedule"/>
+			<item value="AdiAppium.Appium"/>
+		</list>
+		<list key="groupId">
+			<item value="AdiSchedule"/>
+			<item value="AdiAppium"/>
+		</list>
+		<list key="artifactId">
+			<item value="ExcelPowerInsight"/>
+			<item value="ColumnADI"/>
+			<item value="schedule"/>
+			<item value="Appium"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArtifactPage">
+		<list key="groupId">
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+	<section name="org.eclipse.m2e.core.ui.internal.dialogs.MavenRepositorySearchDialog">
+		<item key="width" value="480"/>
+		<item key="height" value="838"/>
+		<item key="x" value="471"/>
+		<item key="y" value="42"/>
+	</section>
+</section>

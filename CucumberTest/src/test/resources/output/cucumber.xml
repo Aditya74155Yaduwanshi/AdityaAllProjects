@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="11.163" tests="3" skipped="0" failures="0" errors="0">
+<testcase classname="Login" name="Login Functionality" time="3.96">
+<system-out><![CDATA[
+Given user navigates to the website javatpoint.com..........................passed
+And there user logs in through Login Window by using Username as "USER" and Password as "PASSWORD".passed
+Then login must be successful...............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login" name="Login Functionalitynn" time="2.791">
+<system-out><![CDATA[
+Given user navigates to the website javatpoint.comnnn.......................passed
+And there user logs in through Login Window by using Username as "USER" and Password as "PASSWORD"nnn.passed
+Then login must be successfulnnn............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login" name="Login Functionalitynn333" time="4.206">
+<system-out><![CDATA[
+Given user navigates to the website javatpoint.comnnn333....................passed
+And there user logs in through Login Window by using Username as "USER" and Password as "PASSWORD"nnn333.passed
+Then login must be successfulnn333..........................................passed
+]]></system-out>
+</testcase>
+</testsuite>

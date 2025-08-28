@@ -1,0 +1,10 @@
+io.cucumber.junit.UndefinedStepException: The step 'User starts filling all MandatoryFields in Primary Details section : "name1","last1"' is undefined.
+You can implement this step using the snippet(s) below:
+
+@Then("User starts filling all MandatoryFields in Primary Details section : {string},{string}")
+public void user_starts_filling_all_mandatory_fields_in_primary_details_section(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+

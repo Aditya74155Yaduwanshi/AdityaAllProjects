@@ -1,0 +1,127 @@
+package Feeds;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+import EmployeeAddManuallyFeature.UtilityComponent;
+import ManageLeavesPackage.ManageLeaves;
+
+public class CompleteFeeds extends UtilityComponent{
+
+	public CompleteFeeds(WebDriver driver) {
+		super(driver);
+		// TODO Auto-generated constructor stub
+	}
+
+
+public static void main(String[] args) throws InterruptedException {
+	System.setProperty("webdriver.chrome.driver",
+			"C:\\\\Users\\\\Wenodo\\\\chromedriver-win64\\\\chromedriver-win64\\\\chromedriver.exe");
+		
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://testing.wenodo.com");
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.manage().window().maximize();
+		
+		ManageLeaves mn=new ManageLeaves(driver);
+		JavascriptExecutor js = (JavascriptExecutor) driver;	
+
+		
+		
+		driver.findElement(By.xpath("(//input[@placeholder='E-mail Address'])[1]"))
+		.sendKeys("sophie@wiltonsholdings.com");//robert@anderson.com   //aditya@momo.com  //akash@jiji9.com//geraldine@wiltonsholdings.com
+		driver.findElement(By.xpath("//*[@id=\"password\"]")).sendKeys("demo123");//demo123 //Demo@123
+		Thread.sleep(500);
+		driver.findElement(By.xpath("//*[@id=\"submit\"]")).click();
+		//waitForElementToAppear(3500);
+		mn.waitForElementToAppear(3500);
+
+		// staflexx
+		driver.findElement(By.xpath("//*[@id=\"24\"]/div[2]/a/span")).click();
+		mn.waitForElementToAppear(3000);
+		
+		//Feeds                     
+//		driver.findElement(By.xpath("//li[@ng-class=\"{'active':'#!/'+'Feeds'==CURRENT_PATH,'': '#!/'+'Feeds'!=CURRENT_PATH}\"]"
+//				+ "//a[normalize-space()='Feeds']")).click();
+		//mn.performClickOnWebelement("//nav[@id='cssmenu']//li//a[normalize-space()='Feeds']");
+	
+		
+		////        W O R K I N G
+		mn.waitForElementToAppear(2000);
+		mn.waitForElementToAppear(2000);
+		mn.performClickOnWebelement("//li[@ng-click=\"REDIRECTION_PAGE_Fn('EmpReports',24)\"]");
+		mn.waitForElementToAppear(3000);
+		mn.waitForElementToAppear(2000);
+		mn.waitForElementToAppear(2000);
+		mn.performClickOnWebelement("//li[@ng-click=\"REDIRECTION_PAGE_Fn('Feeds',24)\"]");
+		mn.waitForElementToAppear(3000);
+		mn.waitForElementToAppear(2000);
+		mn.waitForElementToAppear(2000);
+		mn.performClickOnWebelement("(//li[@ng-click=\"REDIRECTION_PAGE_Fn('HRM_My_Leaves',24)\"])");
+		mn.waitForElementToAppear(3000);
+		mn.waitForElementToAppear(2000);
+		mn.waitForElementToAppear(2000);
+		mn.performClickOnWebelement("//li[@ng-click=\"REDIRECTION_PAGE_Fn('HRM_Schedule',24)\"]");
+		mn.waitForElementToAppear(3000);
+		mn.waitForElementToAppear(2000);
+		mn.waitForElementToAppear(2000);
+		mn.performClickOnWebelement("//li[@ng-click=\"REDIRECTION_PAGE_Fn('Employee_List',24)\"]");
+		mn.waitForElementToAppear(3000);
+		mn.waitForElementToAppear(2000);
+		mn.waitForElementToAppear(2000);
+		mn.performClickOnWebelement("//li[@ng-click=\"REDIRECTION_PAGE_Fn('Feeds',24)\"]");
+		mn.waitForElementToAppear(2000);
+
+		
+//		WebElement adi=    driver.findElement(By.xpath("//li[@ng-click=\"REDIRECTION_PAGE_Fn('Employee_List',24)\"]"));
+//		Actions act= new Actions(driver);
+//		act.click(adi);
+//		act.doubleClick(adi);
+//		mn.waitForElementToAppear(3000);
+
+		
+		//Add New
+		mn.waitForElementToAppear(3000);
+		mn.performClickOnWebelement("//div[@class=\"col-xxl-auto col-xl-auto col-md-auto ms-auto \"]//button[normalize-space()='Add New']");
+		
+		// Title
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("//input[@placeholder='Enter title']")).sendKeys("AutomationTestingFeeds 15May2025");
+		
+		//Type
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("//button[@id='searchableFeedButton']")).click();		
+		String FeedType="General";  //Announcement  //Memo  //General
+		mn.waitForElementToAppear(1000);
+		mn.performClickOnWebelement("//ul[@id='dropdownList']//li//span[normalize-space()='"+ FeedType +"']");
+		
+		
+		
+		// Sites...Departments...Positions...Employee......later when i get the Original data...
+		//                                         ......so that i use collection list or normal single variable.      
+		
+		
+		
+		
+		
+		//Comment		
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("//textarea[@name='COMMENT']")).sendKeys("AutomationFeedsTab");	
+		
+		//Add Attachment
+	  	String filePath5 = System.getProperty("user.dir") + "/src/test/java/ProfilePicFolder/user image.jpg";
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("//input[@id='FEED_ID']")).sendKeys(filePath5);	
+		
+		//save	
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("//button[normalize-space()='Submit'][@ng-click=\"HRM_INS_UPD_FEEDS()\"]")).click();	
+	
+}	
+}

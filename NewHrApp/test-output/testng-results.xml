@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2024-10-03T19:20:54 IST" name="Default suite" finished-at="2024-10-03T19:20:54 IST" duration-ms="56">
+    <groups>
+    </groups>
+    <test started-at="2024-10-03T19:20:54 IST" name="Default test" finished-at="2024-10-03T19:20:54 IST" duration-ms="56">
+      <class name="UserSignUp.ExtentReports">
+        <test-method is-config="true" signature="runfirst()[pri:0, instance:UserSignUp.ExtentReports@6caf0677]" started-at="2024-10-03T19:20:54 IST" name="runfirst" finished-at="2024-10-03T19:20:54 IST" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runfirst -->
+        <test-method signature="runfirst()[pri:0, instance:UserSignUp.ExtentReports@6caf0677]" started-at="2024-10-03T19:20:54 IST" name="runfirst" finished-at="2024-10-03T19:20:54 IST" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runfirst -->
+      </class> <!-- UserSignUp.ExtentReports -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>

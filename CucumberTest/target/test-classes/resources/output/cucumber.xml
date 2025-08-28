@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="4.408" tests="1" skipped="0" failures="0" errors="0">
+<testcase classname="Login" name="Login Functionalitynn333" time="4.242">
+<system-out><![CDATA[
+Given user navigates to the website javatpoint.comnnn333....................passed
+And there user logs in through Login Window by using Username as "USER" and Password as "PASSWORD"nnn333.passed
+Then login must be successfulnn333..........................................passed
+]]></system-out>
+</testcase>
+</testsuite>

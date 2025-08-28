@@ -1,0 +1,45 @@
+package AdiSchedule.PowerInsight;
+
+
+	import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+	import org.openqa.selenium.WebElement;
+	import org.openqa.selenium.chrome.ChromeDriver;
+
+	import java.util.List;
+	public class adiRaviHelpGraph {
+//	public class ApexChartsAutomation {
+	    public static void main(String[] args) throws InterruptedException {
+	      
+	        System.setProperty("webdriver.chrome.driver",
+					"C:\\\\Users\\\\Wenodo\\\\chromedriver-win64\\\\chromedriver-win64\\\\chromedriver.exe");	WebDriver driver=new ChromeDriver();
+		driver.get("https://app.wenodo.com");
+		driver.manage().window().maximize();
+		driver.findElement(By.xpath("(//input[@placeholder='E-mail Address'])[1]"))
+		.sendKeys("dashboard@farmgirl.com");//robert@anderson.com  //aditya@momo.com//andrejs@eidnd.com//geraldine@wiltonsholdings.com
+		driver.findElement(By.xpath("//*[@id=\"password\"]")).sendKeys("demo123"); //Demo@123//demo123
+		Thread.sleep(500);
+		driver.findElement(By.xpath("//*[@id=\"submit\"]")).click();
+		Thread.sleep(5000);
+		
+			
+			JavascriptExecutor js =(JavascriptExecutor)driver;
+		    WebElement ele451 =driver.findElement(By.xpath("(//div[@id='25']//div[1])[1]"));
+		    js.executeScript("arguments[0].click()", ele451);
+		
+			Thread.sleep(5000);
+	        
+			js.executeScript("window.scrollBy(0,350)");
+			Thread.sleep(4000);
+
+			List<WebElement> markers = driver.findElements(By.cssSelector("apexcharts-canvas apexchartse1wp1qqd apexcharts-theme-light"));
+			for (WebElement marker : markers) {
+			    System.out.println("X: " + marker.getAttribute("cx") + ", Y: " + marker.getAttribute("cy"));
+			}
+
+
+	    }
+	}
+
+

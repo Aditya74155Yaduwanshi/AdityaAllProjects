@@ -1,0 +1,14 @@
+=== TEST STARTED: Test ===
+❌ FAILED: t1
+✅ PASSED: t2
+✅ PASSED: t3
+✅ PASSED: t4
+✅ PASSED: twot1
+✅ PASSED: twot2
+✅ PASSED: twot3
+✅ PASSED: twot4
+✅ PASSED: threet1
+✅ PASSED: threet2
+✅ PASSED: threet3
+✅ PASSED: threet4
+=== TEST FINISHED: Test ===

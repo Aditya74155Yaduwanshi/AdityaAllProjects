@@ -1,0 +1,43 @@
+package EmployeeAddManuallyFeature;
+
+//public class RaviTask {
+import org.artoolkit.patternmaker.ARPatternMaker;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+
+public class RaviTask {
+
+    public static void main(String[] args) {
+        try {
+            // Load the image
+            String imagePath = "path/to/your/image.jpg"; // Replace with the actual image path
+            BufferedImage image = ImageIO.read(new File(imagePath));
+
+            // Create an instance of the ARPatternMaker
+            ARPatternMaker maker = new ARPatternMaker();
+
+            // Set the image as the marker pattern
+            maker.setImage(image);
+
+            // Configure the marker (e.g., size, border width)
+            maker.setSize(100); // Set marker size
+            maker.setBorderWidth(5); // Set border width
+
+            // Generate the marker
+            maker.generate();
+
+            // Save the marker to a .patt file
+            maker.save("my_marker.patt"); 
+
+            System.out.println("Marker generated successfully: my_marker.patt");
+
+        } catch (IOException e) {
+            System.err.println("Error loading or processing the image: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println("Error generating marker: " + e.getMessage());
+        }
+    }
+}

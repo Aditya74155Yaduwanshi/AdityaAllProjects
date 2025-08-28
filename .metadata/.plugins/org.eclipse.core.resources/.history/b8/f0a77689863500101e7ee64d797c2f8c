@@ -1,0 +1,12 @@
+package testingDashboard;
+
+public class delete {
+ public static void main(String[] args) {
+	 
+	 String input="vs LW 113";
+	 		String [] parts=input.split(" ");
+	 		System.out.println(parts.length-1);
+	 		String our=parts[parts.length-1];
+	 		System.out.println(our);
+}
+}

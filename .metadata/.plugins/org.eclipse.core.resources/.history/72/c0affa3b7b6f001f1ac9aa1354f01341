@@ -1,0 +1,16 @@
+package UserSignUp;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.testng.annotations.Test;
+
+public class FirstPage {
+	//public static void main(String[] args) {
+	@Test
+		public void add() {
+		WebDriver driver =new EdgeDriver();
+		driver.get("https://testing.wenodo.com/Hr/HRIndex#!/UserJR");
+		System.out.println("Ai checked");
+		driver.close();
+	}
+}

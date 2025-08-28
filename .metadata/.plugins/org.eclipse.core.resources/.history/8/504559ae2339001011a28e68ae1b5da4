@@ -1,0 +1,13 @@
+package Sales;
+
+public class logicpart {
+	public static void main(String[] args) {
+		String s="(59,998.14) 56%";
+		s.replace("(", "");
+		s.replace(")", "");
+		String [] b=s.split(" ");
+		b.charAt(0);
+		System.out.println(s.charAt(0));
+	
+	}
+}

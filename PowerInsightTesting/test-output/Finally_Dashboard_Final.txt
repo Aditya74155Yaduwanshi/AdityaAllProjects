@@ -1,0 +1,394 @@
+(1050, 660)
+
+The Sales is 353,413
+vs LW 419K
+vs LY 1M
+The COGS is 76,581
+vs LW 18K
+vs LY 0
+The StaffCost is 0
+vs LW 0
+vs LY 0
+The Profit is 276,832
+vs LW 401K
+vs LY 1M
+The Ysales is Sales
+0
+LW 0%
+WTD 0
+LY 100%
+MTD 0
+The Ycovers is Covers
+0
+LW 0%
+WTD 0
+LY 100%
+MTD 0
+The Yspend is Spend
+0.0
+LW 0%
+LY 100%
+0.0
+0.0
+0.0
+The Yservice is Service Charge
+0
+LW 0%
+WTD 0
+LY 100%
+MTD 0
+The Ydiscount is Discount
+0
+LW 0%
+WTD 0
+LY 100%
+MTD 0
+The Yvoids is Voids
+0
+LW 0%
+WTD 0
+LY 0%
+MTD 0
+*********  Annual Staff Cost  *********
+Cumulative YTD
+24,727
+LY 0%
+The CumulativeAnnualStaffCostNumber is 24,727
+The CumulativeAnnualStaffCostLY is LY 0%
+Jan
+CY: 0
+LY: 0
+Feb
+CY: 0
+LY: 0
+Mar
+CY: 24,727
+LY: 0
+Apr
+CY: 109,223
+LY: 0
+May
+CY: 139,145
+LY: 0
+Jun
+CY: 131,215
+LY: 0
+Jul
+CY: 141,002
+LY: 0
+Aug
+CY: 137,846
+LY: 0
+Sep
+CY: 139,521
+LY: 0
+Oct
+CY: 158,480
+LY: 0
+Nov
+CY: 151,079
+LY: 0
+Dec
+CY: 117,024
+LY: 0
+*********  Profitability  *********
+Cumulative YTD
+0
+LY 0%
+Jan
+CY: 0
+LY: 0
+Feb
+CY: 0
+LY: 0
+Mar
+CY: 0
+LY: 0
+Apr
+CY: 0
+LY: 0
+May
+CY: 0
+LY: 0
+Jun
+CY: 0
+LY: 0
+Jul
+CY: 0
+LY: 0
+Aug
+CY: 0
+LY: 0
+Sep
+CY: 11,465
+LY: 0
+Oct
+CY: 482,700
+LY: 0
+Nov
+CY: 498,127
+LY: 0
+Dec
+CY: 425,016
+LY: 0
+*********  Annual Sales  *********
+Cumulative YTD
+1,153,476
+LY 0%
+Jan
+CY: 353,413
+LY: 333,985
+Feb
+CY: 392,981
+LY: 388,330
+Mar
+CY: 407,082
+LY: 428,809
+Apr
+CY: 396,047
+LY: 396,167
+May
+CY: 534,453
+LY: 432,531
+Jun
+CY: 510,016
+LY: 443,302
+Jul
+CY: 552,133
+LY: 420,983
+Aug
+CY: 481,590
+LY: 406,630
+Sep
+CY: 519,904
+LY: 423,445
+Oct
+CY: 553,415
+LY: 395,283
+Nov
+CY: 580,016
+LY: 477,640
+Dec
+CY: 477,805
+LY: 418,585
+********* C O V E R S  *********
+Cumulative YTD
+11,731
+LY 1%
+Jan
+CY: 3,612
+LY: 3,513
+Feb
+CY: 3,953
+LY: 3,648
+Mar
+CY: 4,166
+LY: 4,426
+Apr
+CY: 3,931
+LY: 3,987
+May
+CY: 5,118
+LY: 4,214
+Jun
+CY: 5,035
+LY: 4,222
+Jul
+CY: 5,379
+LY: 3,928
+Aug
+CY: 4,734
+LY: 4,175
+Sep
+CY: 4,774
+LY: 4,081
+Oct
+CY: 5,186
+LY: 3,834
+Nov
+CY: 4,905
+LY: 4,169
+Dec
+CY: 3,693
+LY: 3,335
+ ***************** this is for Sales By Category *****************
+*** for WTD  ***
+Value: 53746
+Value: 5292
+Value: 28219
+Value: 1367
+*** for Average 4 weeks  ***
+Value: 57595
+Value: 6990
+Value: 28854
+Value: 1232
+*** for Average 13 weeks  ***
+Value: 54479
+Value: 6458
+Value: 26661
+Value: 1139
+*** for Average 52 weeks  ***
+Value: 56468
+Value: 6670
+Value: 31176
+Value: 1432
+********* COGS  *********
+Cumulative YTD
+26,722
+LY 0%
+CY: 01/07/2024-LY: 01/08/2023
+CY :26,722
+LY :0
+CY: 01/14/2024-LY: 01/15/2023
+CY :13,568
+LY :0
+CY: 01/21/2024-LY: 01/22/2023
+CY :-1,005
+LY :0
+CY: 01/28/2024-LY: 01/29/2023
+CY :29,676
+LY :0
+CY: 02/04/2024-LY: 02/05/2023
+CY :14,443
+LY :0
+CY: 02/11/2024-LY: 02/12/2023
+CY :16,436
+LY :0
+CY: 02/18/2024-LY: 02/19/2023
+CY :-231
+LY :0
+CY: 02/25/2024-LY: 02/26/2023
+CY :38,215
+LY :0
+CY: 03/03/2024-LY: 03/05/2023
+CY :16,956
+LY :0
+CY: 03/10/2024-LY: 03/12/2023
+CY :16,894
+LY :0
+CY: 03/17/2024-LY: 03/19/2023
+CY :14,273
+LY :0
+CY: 03/24/2024-LY: 03/26/2023
+CY :922
+LY :0
+CY: 03/31/2024-LY: 04/02/2023
+CY :32,086
+LY :0
+CY: 04/07/2024-LY: 04/09/2023
+CY :15,679
+LY :0
+CY: 04/14/2024-LY: 04/16/2023
+CY :17,078
+LY :0
+CY: 04/21/2024-LY: 04/23/2023
+CY :-1,072
+LY :0
+CY: 04/28/2024-LY: 04/30/2023
+CY :32,409
+LY :0
+CY: 05/05/2024-LY: 05/07/2023
+CY :17,829
+LY :0
+CY: 05/12/2024-LY: 05/14/2023
+CY :19,084
+LY :0
+CY: 05/19/2024-LY: 05/21/2023
+CY :2,965
+LY :0
+CY: 05/26/2024-LY: 05/28/2023
+CY :40,045
+LY :0
+CY: 06/02/2024-LY: 06/04/2023
+CY :18,546
+LY :0
+CY: 06/09/2024-LY: 06/11/2023
+CY :16,195
+LY :0
+CY: 06/16/2024-LY: 06/18/2023
+CY :21,072
+LY :0
+CY: 06/23/2024-LY: 06/25/2023
+CY :4,852
+LY :0
+CY: 06/30/2024-LY: 07/02/2023
+CY :41,489
+LY :0
+CY: 07/07/2024-LY: 07/09/2023
+CY :22,144
+LY :0
+CY: 07/14/2024-LY: 07/16/2023
+CY :21,036
+LY :0
+CY: 07/21/2024-LY: 07/23/2023
+CY :447
+LY :0
+CY: 07/28/2024-LY: 07/30/2023
+CY :37,055
+LY :0
+CY: 08/04/2024-LY: 08/06/2023
+CY :19,498
+LY :0
+CY: 08/11/2024-LY: 08/13/2023
+CY :19,917
+LY :0
+CY: 08/18/2024-LY: 08/20/2023
+CY :-1,831
+LY :0
+CY: 08/25/2024-LY: 08/27/2023
+CY :36,374
+LY :0
+CY: 09/01/2024-LY: 09/03/2023
+CY :18,989
+LY :0
+CY: 09/08/2024-LY: 09/10/2023
+CY :20,163
+LY :0
+CY: 09/15/2024-LY: 09/17/2023
+CY :20,782
+LY :0
+CY: 09/22/2024-LY: 09/24/2023
+CY :20,607
+LY :0
+CY: 09/29/2024-LY: 10/01/2023
+CY :23,359
+LY :0
+CY: 10/06/2024-LY: 10/08/2023
+CY :-93,518
+LY :0
+CY: 10/13/2024-LY: 10/15/2023
+CY :35,141
+LY :0
+CY: 10/20/2024-LY: 10/22/2023
+CY :9,239
+LY :0
+CY: 10/27/2024-LY: 10/29/2023
+CY :37,611
+LY :0
+CY: 11/03/2024-LY: 11/05/2023
+CY :33,852
+LY :0
+CY: 11/10/2024-LY: 11/12/2023
+CY :38,084
+LY :0
+CY: 11/17/2024-LY: 11/19/2023
+CY :25,270
+LY :0
+CY: 11/24/2024-LY: 11/26/2023
+CY :34,523
+LY :0
+CY: 12/01/2024-LY: 12/03/2023
+CY :19,701
+LY :0
+CY: 12/08/2024-LY: 12/10/2023
+CY :33,958
+LY :675
+CY: 12/15/2024-LY: 12/17/2023
+CY :50,469
+LY :20,938
+CY: 12/22/2024-LY: 12/24/2023
+CY :44,052
+LY :10,739
+CY: 12/29/2024-LY: 12/31/2023
+CY :145,676
+LY :-14,599

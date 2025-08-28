@@ -1,0 +1,73 @@
+package testingDashboard;
+
+public class delete {
+ public static void main(String[] args) {
+	 
+	
+	 		String input="CY: 132,999";
+	 		String [] parts=input.split(" ");
+	 		String our=parts[parts.length-1];
+	 		System.out.println(our);
+	 		
+	 		
+//	 		String replaceK=our.replace("k", "000");
+//	 		System.out.println(replaceK);
+//	 		
+//	        int withoutK = Double.parseInt(our.replace("k", "")) * 1000;
+//	        System.out.println(withoutK);
+}
+}
+System.out.println("*********  Annual Staff Cost  *********");
+String CumulativeAnnualStaffCost=driver.findElement(By.xpath("(//div[@class=\"card-body p-2\"])[4]//h4")).getText();
+//System.out.println(CumulativeAnnualStaffCost);
+
+
+//String CumulativeAnnualStaffCostNumber=driver.findElement(By.xpath("(//div[@class=\"card-body p-2\"])[4]//h4")).getText();
+//Thread.sleep(1000);
+//String CumulativeAnnualStaffCostLY=driver.findElement(By.xpath("(//div[@class=\"card-body p-2\"])[4]//div//span")).getText();
+//Thread.sleep(1000);
+System.out.println("The CumulativeAnnualStaffCostNumber is "+CumulativeAnnualStaffCost);
+//System.out.println("The CumulativeAnnualStaffCostLY is "+CumulativeAnnualStaffCostLY);
+ExcelEnterDataAbhilashHelped(fi, fo, workbook, sheet, row, cell, style, path, SheetName,161 , 4, CumulativeAnnualStaffCost);
+
+
+
+ //WebElement element9 = driver.findElement(By.xpath("(//*[name()='g'][@class='apexcharts-grid'])[9]"));
+ WebElement element9 = driver.findElement(By.xpath("(//*[name()='g'][@class='apexcharts-grid'])[10]"));
+ Thread.sleep(3000);
+   actions.moveToElement(element9).click().build().perform();
+
+   Thread.sleep(3000);     
+   actions.moveByOffset(-420, 10).click().build().perform();//370,y->348
+   Thread.sleep(2000);
+
+   int r=149;
+   for(int i=1;i<13;i++) {
+	
+//   	 Thread.sleep(1000);
+//	     actions.moveByOffset(20, 0).click().build().perform();//370,y->348
+		//date
+		Thread.sleep(500);
+		//System.out.println(driver.findElement(By.xpath("(//div[@class='apexcharts-tooltip-title'])[8]")).getText());
+		String date=driver.findElement(By.xpath("(//div[@class='apexcharts-tooltip-title'])[10]")).getText();
+		System.out.println(date);
+		//cy
+		Thread.sleep(500);
+		String cy=driver.findElement(By.xpath("(//div[@class='apexcharts-tooltip-series-group apexcharts-active'])[1]//div//div[1]")).getText();
+		System.out.println(cy);
+		String cylast=dr.lastSpaceOneWord(cy);
+
+		ExcelEnterDataAbhilashHelped(fi, fo, workbook, sheet, row, cell, style, path, SheetName,r , 4, cylast);
+		//LY		
+		Thread.sleep(500);
+		String ly=driver.findElement(By.xpath("(//div[@class='apexcharts-tooltip-series-group apexcharts-active'])[2]")).getText();
+		System.out.println(ly);
+		String lylast=dr.lastSpaceOneWord(ly);
+		ExcelEnterDataAbhilashHelped(fi, fo, workbook, sheet, row, cell, style, path, SheetName,r , 6, lylast);	
+		//System.out.println("adi");
+//		
+		r++;
+		 Thread.sleep(1000);
+	     actions.moveByOffset(75, 0).click().build().perform();//370,y->348
+   
+   }	

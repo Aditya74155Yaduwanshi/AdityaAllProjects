@@ -1,0 +1,424 @@
+package ScheduleFeature;
+
+import java.time.Duration;
+import java.util.HashMap;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+import EmployeeAddManuallyFeature.UtilityComponent;
+import ManageLeavesPackage.ManageLeaves;
+
+public class CompleteAddShifts extends UtilityComponent {
+
+	public CompleteAddShifts(WebDriver driver) {
+		super(driver);
+	}
+	
+public static void main(String[] args) throws InterruptedException {
+		
+		System.setProperty("webdriver.chrome.driver",
+				"C:\\\\Users\\\\Wenodo\\\\chromedriver-win64\\\\chromedriver-win64\\\\chromedriver.exe");
+			
+			WebDriver driver = new ChromeDriver();
+			driver.get("https://testing.wenodo.com");
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			driver.manage().window().maximize();
+			
+			ManageLeaves mn=new ManageLeaves(driver);
+			JavascriptExecutor js = (JavascriptExecutor) driver;	
+		
+			driver.findElement(By.xpath("(//input[@placeholder='E-mail Address'])[1]"))
+			.sendKeys("geraldine@wiltonsholdings.com");//robert@anderson.com   //aditya@momo.com  //akash@jiji9.com
+			driver.findElement(By.xpath("//*[@id=\"password\"]")).sendKeys("demo123");
+			Thread.sleep(500);
+			driver.findElement(By.xpath("//*[@id=\"submit\"]")).click();
+			//waitForElementToAppear(3500);
+			mn.waitForElementToAppear(3500);
+
+			// staflexx
+			driver.findElement(By.xpath("//*[@id=\"24\"]/div[2]/a/span")).click();
+			mn.waitForElementToAppear(3000);
+	
+			// scheduling
+			driver.findElement(By.xpath("//a[@href='#!/HRM_Schedule'][normalize-space()='Schedule']")).click();
+			mn.waitForElementToAppear(3000);
+		
+			
+			
+			/////mn.performClickOnWebelement("//div[@class=\"col-xxl-auto col-xl-auto col-md-auto res_shift_col\"]//button[normalize-space()='Add Shifts']");
+			mn.performClickOnWebelement("//button[@data-toggle='dropdown']//i[@class='fa-solid fa-ellipsis-vertical']");
+			mn.waitForElementToAppear(1000);
+		//////	mn.performClickOnWebelement("//a[normalize-space()='Add Shifts']//i[@class=\"fa-light fa-bring-forward me-1\"]");
+			mn.performClickOnWebelement("//li[@ng-click=\"ADD_SHIFT_POPUP_Fn(1)\"]//a[normalize-space()='Add Shifts']");
+			
+			
+		
+	        Actions actions = new Actions(driver);
+
+	        //Business Date
+			mn.waitForElementToAppear(1000);
+			driver.findElement(By.xpath("//input[@placeholder='Select Date']")).clear();
+			mn.waitForElementToAppear(1000);
+			driver.findElement(By.xpath("//input[@placeholder='Select Date']")).sendKeys("Mar 20, 2025");
+			actions.sendKeys(Keys.ENTER).build().perform();
+			
+			//Select Employee
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("(//ul[@ng-class=\"{'error':AddShiftForm.submitted && ANY_SELECTED_EMPLOYEE}\"]//a)[1]");
+			String EmployeeName="Aaabid Automation Dixit";
+			mn.waitForElementToAppear(1000);
+			driver.findElement(By.xpath("(//*[@id=\"divNewNotifications\"]/li[1]/input)[1]")).sendKeys(EmployeeName);		
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("//li[contains(@class,'dropdown w-100 show')]//ul[@id='divNewNotifications']"
+					+ "//li//div//span[normalize-space()='"+EmployeeName+"']");
+
+			
+			//Department
+			String Department="Management";
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("//ul[@ng-class=\"{'error':AddShiftForm.submitted && AddShiftForm.DEPARTMENT_ID.$error.required}\"]//span[@id='select_label']");
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("//li[@class='dropdown w-100 show']//ul[@id='divNewNotifications']//li//span[normalize-space()='"+Department+"']");
+
+			
+			//Position
+			String Position="Bartender";
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("//ul[contains(@ng-class,\"{'error':AddShiftForm.submitted && AddShiftForm.POSITION_ID.$error.required}\")]//span[@id='select_label']");
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("//li[@class='dropdown w-100 show']//ul[@id='divNewNotifications']//li//span[normalize-space()='"+Position+"']");
+
+			//Section
+			String Section="REVENUE";
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("//ul[contains(@ng-class,\"{'error':AddShiftForm.submitted && AddShiftForm.SECTION_ID.$error.required}\")]//span[@id='select_label']");
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("//li[@class='dropdown w-100 show']//ul[@id='divNewNotifications']//li//span[normalize-space()='"+Section+"']");
+
+			
+			
+			if(false) {
+			// Shift Template
+			String Template="Office 2";
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("(//a[contains(@ng-class,\"{'disabled':VIEW_MODE}\")])[4]//span[@class=\"select-label\"][@id=\"select_label\"]");
+			mn.waitForElementToAppear(1000);
+			mn.performClickOnWebelement("//li[contains(@class,'dropdown w-100 show')]//ul[@id='divNewNotifications']//li//span[normalize-space()='"+Template+"']");
+
+			}
+			
+			
+			else 
+		{
+			
+			mn.waitForElementToAppear(1000);
+			
+			
+			/////////////////////////////////////////// START_TIME
+
+	        mn.performClickOnWebelement("//input[@name='SCHEDULED_START']");
+	        String startTimeforMethod="12:45";
+	        startTimeCompleteFlow(startTimeforMethod, driver);
+			mn.waitForElementToAppear(1000);
+
+			mn.performClickOnWebelement("//input[@name='SCHEDULED_END']"); 
+	        String endTimeforMethod="22:10";
+			endTimeCompleteFlow(endTimeforMethod, driver);
+
+      
+	        
+//			//////////////////////////////////////////////////////////////////// other left
+			
+				//shift count   by default 1.
+				mn.waitForElementToAppear(1000);
+				driver.findElement(By.xpath("(//input[@name=\"SHIFT_COUNT\"])[2]")).clear();
+				mn.waitForElementToAppear(1000);
+				driver.findElement(By.xpath("(//input[@name=\"SHIFT_COUNT\"])[2]")).sendKeys("2");
+				
+				// paid break
+				mn.waitForElementToAppear(1000);
+				driver.findElement(By.xpath("//input[@ng-model=\"AddShiftSearch.SCHEDULED_PAID_BREAK\"]")).sendKeys("45");
+				
+				//Unpaid break
+				mn.waitForElementToAppear(1000);
+				driver.findElement(By.xpath("//input[@ng-model=\"AddShiftSearch.SCHEDULED_UNPAID_BREAK\"]")).sendKeys("15");
+			
+			}			
+	
+		
+			
+			// Special wage
+				if(true)// true or false
+				{
+					mn.waitForElementToAppear(1000);
+					mn.performClickOnWebelement("//span[@name='SPECIAL_WAGE']"); 
+				
+					mn.waitForElementToAppear(750);
+					mn.performClickOnWebelement("//ul[@ng-class=\"{'error':AddShiftForm.submitted && AddShiftForm.WAGE_TYPE_ID.$error.required && AddShiftSearch.IS_SPECIAL_WAGE==true}\"]//span[@id='select_label']//span"); 
+					mn.waitForElementToAppear(750);
+					String WageType="HOURLY";
+					mn.performClickOnWebelement("//li[@class='dropdown w-100 show']//ul[@id='divNewNotifications']//li[normalize-space()='"+WageType+"']"); 
+	
+					mn.waitForElementToAppear(1000);
+					driver.findElement(By.xpath("//div[@class=\"col-xxl-12 col-xl-12 col-md-12\"]//input[@name=\"WAGE\"]")).sendKeys("12");
+	
+				}
+
+			
+			
+				//comments
+				Thread.sleep(500);
+				driver.findElement(By.xpath("//textarea[contains(@class,'mb-0 scrollbar-wrapper ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength')]"))
+				.sendKeys("testing Add Shift");
+				//Save
+				Thread.sleep(1000);
+				mn.performClickOnWebelement("//button[contains(@class,'btn btn-primary my-2 ng-binding')]");
+
+	
+}
+
+
+
+
+
+
+
+public static void startTimeCompleteFlow(String startTime, WebDriver driver) throws InterruptedException {
+	
+	  
+	String values = null;
+	//String startTime="6:00";
+	
+	String[] startTimeArray =startTime.split(":");
+	String startTime1st=startTimeArray[0];
+	String startTime2nd=startTimeArray[1];
+	
+	//System.out.println(startTime1st );
+	//System.out.println(startTime2nd );
+
+	
+	int startTime1stint= Integer.parseInt(startTime1st);
+	int startTime2ndint= Integer.parseInt(startTime2nd);
+	
+	HashMap<Integer, String> adi=new HashMap();
+	adi.put(00, "380 & 300");
+	adi.put(01, "440 & 300");
+	adi.put(02, "500 & 300");
+	adi.put(03, "570 & 300");
+	adi.put(04, "380 & 325");
+	adi.put(05, "440 & 325");
+	adi.put(06, "500 & 325");
+	adi.put(07, "570 & 325");
+	adi.put(8 , "380 & 355");
+	adi.put( 9, "440 & 355");
+	adi.put(10, "500 & 355");
+	adi.put(11, "570 & 355");
+	adi.put(12, "380 & 380");
+	adi.put(13, "440 & 380");
+	adi.put(14, "500 & 380");
+	adi.put(15, "570 & 380");
+	adi.put(16, "380 & 405");
+	adi.put(17, "440 & 405");
+	adi.put(18, "500 & 405");
+	adi.put(19, "570 & 405");
+	adi.put(20, "380 & 435");
+	adi.put(21, "440 & 435");
+	adi.put(22, "500 & 435");
+	adi.put(23, "570 & 435");
+
+	
+	if (adi.containsKey(startTime1stint)) {
+		//System.out.println(adi.get(startTime1stint));
+		values=adi.get(startTime1stint);
+	}
+	
+	String[] a=values.split("&");
+	String a0=a[0].trim();
+	String a1=a[1].trim();
+
+	int startTime1x = Integer.parseInt(a0);
+	int startTime1y = Integer.parseInt(a1);;
+    
+
+    
+    
+    
+    
+    
+//	int startTime1x = 570;
+//	int startTime1y = 300;
+	Actions actions =new Actions(driver);
+		Thread.sleep(1000);
+		actions.moveByOffset(startTime1x, startTime1y).click().build().perform();
+//		TO GET BACK TO ORIGINAL POSITION OF OFFSET....just do opposite sign.		
+		Thread.sleep(1000);
+		actions.moveByOffset(-startTime1x, -startTime1y).build().perform();	
+//	
+		
+		
+		
+		
+		
+		HashMap<Integer, String> adi2=new HashMap();
+		adi2.put(00, "380 & 300");
+		adi2.put(05, "440 & 300");
+		adi2.put(10, "500 & 300");
+		adi2.put(15, "570 & 300");
+		adi2.put(20, "380 & 325");
+		adi2.put(25, "440 & 325");
+		adi2.put(30, "500 & 325");
+		adi2.put(35, "570 & 325");
+		adi2.put(40, "380 & 355");
+		adi2.put(45, "440 & 355");
+		adi2.put(50, "500 & 355");
+		adi2.put(55, "570 & 355");
+		
+		
+		if (adi2.containsKey(startTime2ndint)) {
+			//System.out.println(adi2.get(startTime2ndint));
+			values=adi2.get(startTime2ndint);
+		}
+		
+		String[] b=values.split("&");
+		String b0=b[0].trim();  
+		String b1=b[1].trim();
+
+		int startTime2x = Integer.parseInt(b0);
+		int startTime2y = Integer.parseInt(b1);
+
+
+		
+//		int startTime2x = 500;
+//		int startTime2y = 355;
+		
+		Thread.sleep(1000);
+		actions.moveByOffset(startTime2x, startTime2y).click().build().perform();
+//		TO GET BACK TO ORIGINAL POSITION OF OFFSET....just do opposite sign.		
+		Thread.sleep(1000);
+		actions.moveByOffset(-startTime2x, -startTime2y).build().perform();	
+}
+
+
+public static void endTimeCompleteFlow(String startTime, WebDriver driver) throws InterruptedException {
+	
+	  
+	String values = null;
+	//String startTime="6:00";
+	
+	String[] startTimeArray =startTime.split(":");
+	String startTime1st=startTimeArray[0];
+	String startTime2nd=startTimeArray[1];
+	
+	//System.out.println(startTime1st );
+	//System.out.println(startTime2nd );
+
+	
+	int startTime1stint= Integer.parseInt(startTime1st);
+	int startTime2ndint= Integer.parseInt(startTime2nd);
+	
+	HashMap<Integer, String> adi=new HashMap();
+	adi.put(00, "660 & 300");
+	adi.put(01, "720 & 300");
+	adi.put(02, "780 & 300");
+	adi.put(03, "850 & 300");
+	adi.put(04, "660 & 325");
+	adi.put(05, "720 & 325");
+	adi.put(06, "780 & 325");
+	adi.put(07, "850 & 325");
+	adi.put(8 , "660 & 355");
+	adi.put( 9, "720 & 355");
+	adi.put(10, "780 & 355");
+	adi.put(11, "850 & 355");
+	adi.put(12, "660 & 380");
+	adi.put(13, "720 & 380");
+	adi.put(14, "780 & 380");
+	adi.put(15, "850 & 380");
+	adi.put(16, "660 & 405");
+	adi.put(17, "720 & 405");
+	adi.put(18, "780 & 405");
+	adi.put(19, "850 & 405");
+	adi.put(20, "660 & 435");
+	adi.put(21, "720 & 435");
+	adi.put(22, "780 & 435");
+	adi.put(23, "850 & 435");
+
+	
+	if (adi.containsKey(startTime1stint)) {
+		//System.out.println(adi.get(startTime1stint));
+		values=adi.get(startTime1stint);
+	}
+	
+	String[] a=values.split("&");
+	String a0=a[0].trim();
+	String a1=a[1].trim();
+
+	int startTime1x = Integer.parseInt(a0);
+	int startTime1y = Integer.parseInt(a1);;
+    
+
+    
+    
+    
+    
+    
+//	int startTime1x = 570;
+//	int startTime1y = 300;
+	Actions actions =new Actions(driver);
+		Thread.sleep(1000);
+		actions.moveByOffset(startTime1x, startTime1y).click().build().perform();
+//		TO GET BACK TO ORIGINAL POSITION OF OFFSET....just do opposite sign.		
+		Thread.sleep(1000);
+		actions.moveByOffset(-startTime1x, -startTime1y).build().perform();	
+//	
+		
+		
+		
+		
+		
+		HashMap<Integer, String> adi2=new HashMap();
+		adi2.put(00, "660 & 300");
+		adi2.put(05, "720 & 300");
+		adi2.put(10, "780 & 300");
+		adi2.put(15, "850 & 300");
+		adi2.put(20, "660 & 325");
+		adi2.put(25, "720 & 325");
+		adi2.put(30, "780 & 325");
+		adi2.put(35, "850 & 325");
+		adi2.put(40, "660 & 355");
+		adi2.put(45, "720 & 355");
+		adi2.put(50, "780 & 355");
+		adi2.put(55, "850 & 355");
+		
+		
+		if (adi2.containsKey(startTime2ndint)) {
+			//System.out.println(adi2.get(startTime2ndint));
+			values=adi2.get(startTime2ndint);
+		}
+		
+		String[] b=values.split("&");
+		String b0=b[0].trim();  
+		String b1=b[1].trim();
+
+		int startTime2x = Integer.parseInt(b0);
+		int startTime2y = Integer.parseInt(b1);
+
+
+		
+//		int startTime2x = 500;
+//		int startTime2y = 355;
+		
+		Thread.sleep(1000);
+		actions.moveByOffset(startTime2x, startTime2y).click().build().perform();
+//		TO GET BACK TO ORIGINAL POSITION OF OFFSET....just do opposite sign.		
+		Thread.sleep(1000);
+		actions.moveByOffset(-startTime2x, -startTime2y).build().perform();	
+}
+
+
+}
+

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move element &apos;AppiumBasics.java&apos; to &apos;AppiumAdiOne/src/test/java/AdiAppium.Appium&apos;&#x0D;&#x0A;- Original project: &apos;AppiumForPreactice&apos;&#x0D;&#x0A;- Destination element: &apos;AppiumAdiOne/src/test/java/AdiAppium.Appium&apos;&#x0D;&#x0A;- Original element: &apos;rahulshettyacademy.AppiumBasics.java&apos;&#x0D;&#x0A;- Update references to refactored element" description="Move compilation unit" destination="=AppiumAdiOne/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;AdiAppium.Appium" element1="/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;rahulshettyacademy{AppiumBasics.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.move" patterns="*" policy="org.eclipse.jdt.ui.moveResources" qualified="false" references="true" stamp="1732435294757" units="1" version="1.0"/>
+</session>

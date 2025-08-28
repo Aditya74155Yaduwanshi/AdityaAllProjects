@@ -1,0 +1,273 @@
+package ManageLeavesPackage;
+
+import java.awt.Window;
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+import EmployeeAddManuallyFeature.UtilityComponent;
+
+public class ManageLeaves extends UtilityComponent {
+public ManageLeaves(WebDriver driver) {
+		super(driver);
+	}
+
+public static void main(String[] args) throws InterruptedException {
+	System.setProperty("webdriver.chrome.driver",
+			"C:\\\\Users\\\\Wenodo\\\\chromedriver-win64\\\\chromedriver-win64\\\\chromedriver.exe");
+		
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://testing.wenodo.com");
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.manage().window().maximize();
+		
+		ManageLeaves mn=new ManageLeaves(driver);
+		JavascriptExecutor js = (JavascriptExecutor) driver;	
+
+		
+		
+		//driver.findElement(By.xpath("/html/body/div/div/div/div[2]/div[3]/div/login/div[2]/input"))
+		driver.findElement(By.xpath("(//input[@placeholder='E-mail Address'])[1]"))
+		.sendKeys("geraldine@wiltonsholdings.com");//robert@anderson.com   //aditya@momo.com  //akash@jiji9.com//geraldine@wiltonsholdings.com
+		driver.findElement(By.xpath("//*[@id=\"password\"]")).sendKeys("demo123");//demo123 //Demo@123
+		Thread.sleep(500);
+		driver.findElement(By.xpath("//*[@id=\"submit\"]")).click();
+		//waitForElementToAppear(3500);
+		mn.waitForElementToAppear(3500);
+
+		// staflexx
+		driver.findElement(By.xpath("//*[@id=\"24\"]/div[2]/a/span")).click();
+		mn.waitForElementToAppear(3000);
+		
+		//Manage leaves
+		driver.findElement(By.xpath("//li[@ng-class=\"{'active':'#!/'+'HRM_My_Leaves'==CURRENT_PATH,'': '#!/'+'HRM_My_Leaves'!=CURRENT_PATH}\"]"
+				+ "//a[normalize-space()='Manage Leaves']")).click();
+		
+		
+		
+		//           later create condition
+		
+		//Team leave
+		//a[normalize-space()='Team Leave']    //akash@jiji9.com
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("//a[normalize-space()='Team Leave']")).click();
+		mn.waitForElementToAppear(1000);
+		
+		
+										
+		
+		
+		
+		
+		//Employee Dropdown
+		driver.findElement(By.xpath("//ul[@ng-class=\"{'error':TeamLeaveForm.submitted && TeamLeaveForm.DDL_EMPLOYEE_ID.$error.required}\"]"
+				+ "//a[@class='text-limitations cursor-pointer']")).click();
+		mn.waitForElementToAppear(1000);
+		
+		// employee select
+		String EmpName="Abhino Malik";
+		
+		driver.findElement(By.xpath("(//input[@class='mb-1 ng-pristine ng-untouched ng-valid ng-empty'])[1]")).sendKeys(EmpName);
+		//ul[@ng-class="{'error':TeamLeaveForm.submitted && TeamLeaveForm.DDL_EMPLOYEE_ID.$error.required}"]//ul[@id='divNewNotifications']//li//span[normalize-space()='Aditya Secondary']
+				
+		driver.findElement(By.xpath("//ul[@ng-class=\"{'error':TeamLeaveForm.submitted && TeamLeaveForm.DDL_EMPLOYEE_ID.$error.required}\"]//ul[@id='divNewNotifications']"
+				+ "//li//span[normalize-space()='" + EmpName + "']")).click();
+
+	
+
+		// Absence type dropdown & select
+		driver.findElement(By.xpath("//ul[@ng-class=\"{'error':TeamLeaveForm.submitted && TeamLeaveForm.BEHAF_OF_ABSENCE_TYPE_ID.$error.required}\"]"
+				+ "//a[@class='text-limitations cursor-pointer']")).click();		
+		mn.waitForElementToAppear(1000);
+		String AbsenceType="Annual Leave";	
+		driver.findElement(By.xpath("//ul[@ng-class=\"{'error':TeamLeaveForm.submitted && TeamLeaveForm.BEHAF_OF_ABSENCE_TYPE_ID.$error.required}\"]"
+				+ "//ul[@id='divNewNotifications']//li//span[@class='ng-binding'][normalize-space()='" + AbsenceType + "']")).click();
+		mn.waitForElementToAppear(1000);
+
+		
+		// Start date
+		///driver.findElement(By.xpath("//div[@ng-init='DateInputLoadTeamLeave()']//input[@placeholder='Select Date']")).sendKeys("Feb 20, 2025");
+		driver.findElement(By.xpath("//div[@ng-init='DateInputLoadTeamLeave()']//input[@placeholder='Select Date']")).click();
+		mn.waitForElementToAppear(1000);
+		
+		
+		
+		
+		
+		
+		
+		driver.findElement(By.xpath("(//th[@colspan='5'])[1]")).click();
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("(//th[@colspan='5'])[2]")).click();
+		mn.waitForElementToAppear(1000);
+
+		
+		//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//td[@colspan="7"]//span[normalize-space()='2025']
+		driver.findElement(By.xpath("//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']"
+				+ "//td[@colspan=\"7\"]//span[normalize-space()='2025']")).click();
+
+
+		//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//td[@colspan="7"]//span[normalize-space()='Jun']
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']"
+				+ "//td[@colspan=\"7\"]//span[normalize-space()='Jun']")).click();
+
+
+		mn.waitForElementToAppear(1000);
+		                //******Select date eg-> 2,4,14,25,27,29.
+//		int date=10;
+//		if(date>=25) {
+//		int size	=	driver.findElements(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//						+ "//td[normalize-space()='10'])")).size();
+//			if(size>1) {
+//				driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//						+ "//td[normalize-space()='10'])[2]")).click();
+//			}
+//		}
+//		else{
+//			driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//				+ "//td[normalize-space()='10'])")).click();
+//		}
+
+
+//		
+//		int date=28;
+//		if(date>=25) {
+//		int size	=	driver.findElements(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//						+ "//td[normalize-space()='28'])")).size();
+//			if(size>1) {
+//				driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//						+ "//td[normalize-space()='28'])[2]")).click();
+//			}
+//		}
+//		else{
+//			driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//				+ "//td[normalize-space()='28'])")).click();
+//		}
+		
+		
+		//  If not apply above logic of second date, then occur error seclect 28may instead of 28Jun.
+		driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+				+ "//td[normalize-space()='12'])")).click();
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		//driver.findElement(By.xpath("//input[@class='TeamLeave ng-untouched ng-dirty ng-not-empty ng-valid ng-valid-required']")).sendKeys("Feb 22, 2025");
+		//mn.waitForElementToAppear(1000);
+	
+		// End date----> Date picker
+//		driver.findElement(By.xpath("//input[@class='TeamLeave ng-untouched ng-dirty ng-not-empty ng-valid ng-valid-required']")).click();
+		
+		driver.findElement(By.xpath("//input[@ng-model='TeamLeaveFormSearch.END_DATE']")).click();
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("(//th[@colspan='5'])[1]")).click();
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("(//th[@colspan='5'])[2]")).click();
+		mn.waitForElementToAppear(1000);
+
+		
+		//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//td[@colspan="7"]//span[normalize-space()='2025']
+		driver.findElement(By.xpath("//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']"
+				+ "//td[@colspan=\"7\"]//span[normalize-space()='2025']")).click();
+
+
+		//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//td[@colspan="7"]//span[normalize-space()='Jun']
+		mn.waitForElementToAppear(1000);
+		driver.findElement(By.xpath("//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']"
+				+ "//td[@colspan=\"7\"]//span[normalize-space()='Jun']")).click();
+
+
+		mn.waitForElementToAppear(1000);
+		                //******Select date eg-> 2,4,14,25,27,29.
+//		int date=10;
+//		if(date>=25) {
+//		int size	=	driver.findElements(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//						+ "//td[normalize-space()='10'])")).size();
+//			if(size>1) {
+//				driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//						+ "//td[normalize-space()='10'])[2]")).click();
+//			}
+//		}
+//		else{
+//			driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//				+ "//td[normalize-space()='10'])")).click();
+//		}
+
+
+//		
+//		int date=28;
+//		if(date>=25) {
+//		int size	=	driver.findElements(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//						+ "//td[normalize-space()='28'])")).size();
+//			if(size>1) {
+//				driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//						+ "//td[normalize-space()='28'])[2]")).click();
+//			}
+//		}
+//		else{
+//			driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+//				+ "//td[normalize-space()='28'])")).click();
+//		}
+		
+		
+		//  If not apply above logic of second date, then occur error seclect 28may instead of 28Jun.
+		driver.findElement(By.xpath("(//div[@class='datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-bottom']//div[@class='datepicker-days']"
+				+ "//td[normalize-space()='14'])")).click();
+		
+	
+		
+		
+		// Start time & End Time
+		driver.findElement(By.xpath("//input[@moment-picker=\"TeamLeaveFormSearch.START_TIME\"]")).sendKeys("04:00");
+		mn.waitForElementToAppear(500);
+		driver.findElement(By.xpath("//input[@moment-picker=\"TeamLeaveFormSearch.END_TIME\"]")).sendKeys("18:15");
+		mn.waitForElementToAppear(500);
+		
+		//Document upload And Reason
+		driver.findElement(By.xpath("(//input[@id='TEAM_LEAVE'])[1]")).sendKeys("C:\\Users\\Wenodo\\eclipse-AdiWenodoWorkspace\\WenodoNewhrApp\\src\\test\\java\\ProfilePicFolder\\user image.jpg");
+		mn.waitForElementToAppear(500);
+		driver.findElement(By.xpath("(//textarea[@name='REASON'])[1]")).sendKeys("mY Leave");
+		mn.waitForElementToAppear(500);
+		
+		// Ignore work pattern
+		String IgnoreWorkPattern="No"; //Yes
+		if(IgnoreWorkPattern.equalsIgnoreCase("Yes")) {
+			driver.findElement(By.xpath("(//input[@id='Invited_Team_Leave'])[1]")).click();
+		}
+		
+		// save after become visible.
+		mn.waitForElementToAppear(500);
+		js.executeScript("window.scrollBy(0,500)");
+		mn.waitForElementToAppear(500);
+		////driver.findElement(By.xpath("//button[@ng-click='HRM_INS_UPD_LEAVE_REQUESTS_TEAM(2)']")).click();
+		//driver.findElement(By.xpath("//button[@ng-click='HRM_INS_UPD_LEAVE_REQUESTS_TEAM(2)'][normalize-space()='Submit Now']")).click();
+		mn.performClickOnWebelement("//button[@ng-click='HRM_INS_UPD_LEAVE_REQUESTS_TEAM(2)'][normalize-space()='Submit Now']");
+		
+		
+}
+}

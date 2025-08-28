@@ -1,0 +1,23 @@
+package Sales;
+
+import java.util.ArrayList;
+
+public class StoringDataLogic {
+	public static void main(String[] args) {
+		
+		ArrayList al=new ArrayList();
+		al.add(8);
+		al.add(9);
+		al.add("adi");
+		al.add("ankit");
+		
+		System.out.println(al.get(0));
+		System.out.println(al.get(3));
+		System.out.println(al.get(1));
+		System.out.println(al.get(2));
+		
+		int sum=Integer.parseInt((String) al.get(0));
+		System.out.println(sum);
+	}
+
+}
